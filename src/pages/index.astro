@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Lelah Manz">
+  <section class="hero">
+    <h1>Lelah Manz</h1>
+    <p class="bio">
+      This is my attempt to create a personal website while sitting on my couch in Hingham
+      on a rainy Memorial Day Sunday. Only scaffolding thus far.
+    </p>
+    <figure class="photo">
+      <img
+        src="/images/stinson.jpg"
+        alt="Stinson the dog resting beside me on the couch on a rainy day"
+        width="1600"
+        height="900"
+        loading="lazy"
+      />
+      <figcaption>Stinson providing rainy day assistance.</figcaption>
+    </figure>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/lelahmanz" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:lelah@lelahmanz.com">lelah@lelahmanz.com</a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .bio {
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 0 1.5rem;
+  }
+
+  .photo {
+    max-width: 640px;
+    margin: 0 0 1.5rem;
+  }
+
+  .photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .photo figcaption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .links a {
+    font-size: 0.95rem;
+  }
+</style>

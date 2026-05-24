@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  description: string;
+  tag?: string;
+}
+
+const { title, url, description, tag } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="project-header">
+    <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+    {tag && <span class="tag">{tag}</span>}
+  </div>
+  <p>{description}</p>
+</article>
+
+<style>
+  .project-card {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-card:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .project-header a {
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .project-header a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+</style>

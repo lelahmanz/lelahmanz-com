@@ -1,0 +1,41 @@
+---
+const { pathname } = Astro.url;
+---
+
+<nav>
+  <a href="/" class="wordmark">Lelah Manz</a>
+  <a href="/projects" class:list={['nav-link', { active: pathname.startsWith('/projects') }]}>Projects</a>
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .wordmark {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--accent);
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

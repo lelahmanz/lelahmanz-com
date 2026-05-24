@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = await getCollection('projects');
+const sorted = projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Projects">
+  <section>
+    <h1>Projects</h1>
+    <div class="project-list">
+      {sorted.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          url={project.data.url}
+          description={project.data.description}
+          tag={project.data.tag}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 2rem;
+    padding-top: 3rem;
+  }
+</style>
