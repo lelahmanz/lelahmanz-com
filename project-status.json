@@ -1,0 +1,11 @@
+{
+  "name": "lelahmanz-com",
+  "display_name": "lelahmanz.com",
+  "url": "https://lelahmanz.com",
+  "stage": "building",
+  "summary": "Personal site on Astro. Pre-launch, currently noindexed.",
+  "spec_files": ["CLAUDE.md", "spec.md"],
+  "deploy_targets": [
+    { "type": "pages", "name": "lelahmanz-com", "label": "Site" }
+  ]
+}
